@@ -1,0 +1,203 @@
+/*
+ * Laravel Starter — ITS Connect
+ * TailwindCSS 4 Theme Configuration
+ *
+ * Dark theme with custom color palette, component classes,
+ * and base styles for institutional websites.
+ */
+
+/* ──────────────────────────────────────────────
+ * TailwindCSS Import
+ * ────────────────────────────────────────────── */
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────
+ * Custom Theme
+ *
+ * Extends TailwindCSS with the ITS Connect
+ * dark color palette and design tokens.
+ * ────────────────────────────────────────────── */
+@theme {
+    /* Primary palette */
+    --color-primary: #0f4c81;
+    --color-primary-light: #1a6bb5;
+    --color-primary-dark: #0a3560;
+
+    /* Accent — used for CTAs, highlights, interactive elements */
+    --color-accent: #00c9a7;
+    --color-accent-light: #33d4b9;
+    --color-accent-dark: #00a88c;
+
+    /* Dark backgrounds */
+    --color-dark: #0d1117;
+    --color-dark-light: #161b22;
+    --color-dark-elevated: #21262d;
+
+    /* Borders and dividers */
+    --color-border: #30363d;
+
+    /* Text hierarchy */
+    --color-gray-custom: #8b949e;
+    --color-text-primary: #ffffff;
+    --color-text-body: #c9d1d9;
+    --color-text-muted: #8b949e;
+
+    /* Typography */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+    /* Transitions */
+    --transition-base: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ──────────────────────────────────────────────
+ * Base Styles
+ *
+ * Global defaults applied to all pages.
+ * ────────────────────────────────────────────── */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--color-dark);
+        color: var(--color-text-body);
+        line-height: 1.6;
+    }
+
+    /* Custom selection color */
+    ::selection {
+        background-color: var(--color-accent);
+        color: var(--color-dark);
+    }
+
+    /* Scrollbar styling for dark theme */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--color-dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--color-border);
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-gray-custom);
+    }
+}
+
+/* ──────────────────────────────────────────────
+ * Component Classes
+ *
+ * Reusable UI patterns built on the theme tokens.
+ * Use these as building blocks across pages.
+ * ────────────────────────────────────────────── */
+@layer components {
+    /* Primary action button */
+    .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 2rem;
+        background-color: var(--color-accent);
+        color: var(--color-dark);
+        font-weight: 600;
+        font-size: 0.875rem;
+        border-radius: 0.5rem;
+        transition: all var(--transition-base);
+        cursor: pointer;
+        border: none;
+        text-decoration: none;
+    }
+
+    .btn-primary:hover {
+        background-color: var(--color-accent-light);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0, 201, 167, 0.3);
+    }
+
+    .btn-primary:active {
+        transform: translateY(0);
+    }
+
+    /* Secondary / outline button */
+    .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 2rem;
+        background-color: transparent;
+        color: var(--color-accent);
+        font-weight: 600;
+        font-size: 0.875rem;
+        border-radius: 0.5rem;
+        border: 2px solid var(--color-accent);
+        transition: all var(--transition-base);
+        cursor: pointer;
+        text-decoration: none;
+    }
+
+    .btn-secondary:hover {
+        background-color: var(--color-accent);
+        color: var(--color-dark);
+        transform: translateY(-1px);
+    }
+
+    .btn-secondary:active {
+        transform: translateY(0);
+    }
+
+    /* Card component */
+    .card {
+        background-color: var(--color-dark-light);
+        border: 1px solid var(--color-border);
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        transition: all var(--transition-base);
+    }
+
+    .card:hover {
+        border-color: var(--color-accent);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Section headings */
+    .section-title {
+        font-size: 2.25rem;
+        font-weight: 700;
+        color: var(--color-text-primary);
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+    }
+
+    @media (min-width: 768px) {
+        .section-title {
+            font-size: 3rem;
+        }
+    }
+
+    .section-subtitle {
+        font-size: 1.125rem;
+        color: var(--color-text-muted);
+        max-width: 42rem;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.7;
+    }
+
+    /* Gradient accent text */
+    .gradient-text {
+        background: linear-gradient(135deg, var(--color-accent), var(--color-primary-light));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+}
